@@ -347,7 +347,7 @@ function loadTodoList() {
             const todoCheckbox = document.createElement('input');
             todoCheckbox.type = 'checkbox';
             todoCheckbox.classList.add('todo-checkbox');
-            todoCheckbox.id = `todo-${todo.id}`;
+            todoCheckbox.id = `todo-${todo.id}-${displayedYear}-${displayedMonth + 1}-${displayedDate}`;
             todoCheckbox.dataset.id = todo.id;
             todoCheckbox.checked =
                 !!todoData!.data[todoListDate.getFullYear()]?.[todoListDate.getMonth() + 1]?.[todoListDate.getDate()]?.[todo.id];
@@ -365,7 +365,7 @@ function loadTodoList() {
 
             const todoLabel = document.createElement('label');
             todoLabel.classList.add('todo-label');
-            todoLabel.htmlFor = `todo-${todo.id}`;
+            todoLabel.htmlFor = todoCheckbox.id;
 
             const checkboxSpan = document.createElement('span');
             checkboxSpan.classList.add('checkbox-container');
